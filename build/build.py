@@ -44,7 +44,10 @@ def strong_card_bootloader() -> None:
     with tarfile.open(fileobj=io.BytesIO(data)) as packed:
         packed.extractall(WORK, filter="data")
     shutil.copy(ROOT / "build/card.c", source / "bootloader/src/pyi_card.c")
-    run(sys.executable, "./waf", "distclean", "all", "--target-arch=64bit", "-j2", cwd=source / "bootloader")
+    system = Path(os.environ["SystemRoot"])                     # Visual Studio's setup trips over some folders on a full PATH
+    path = os.pathsep.join(map(str, (system / "System32", system, system / "System32/WindowsPowerShell/v1.0")))
+    run(sys.executable, "./waf", "distclean", "all", "--target-arch=64bit", "-j2", cwd=source / "bootloader",
+        env={k: v for k, v in os.environ.items() if k.upper() != "PATH"} | {"PATH": path})
     for made in (source / "PyInstaller/bootloader/Windows-64bit-intel").glob("*.exe"):
         shutil.copy(made, there / made.name)
     (there / "with-card").touch()
