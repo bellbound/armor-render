@@ -1,7 +1,9 @@
 """Poses: which files a name means, and the body and its clothes bending along with the bones."""
+from types import SimpleNamespace as Some
+
 import numpy as np
 import pytest
-from nifs import world
+from nifs import Files, world
 from test_render import OVER, armor, box
 
 from armor_render import mesh, pose
@@ -34,6 +36,18 @@ def test_names_folders_and_moments(pack):
 def test_a_broken_file_says_so(pack):
     with pytest.raises(PoseError, match="A1"):
         pose.bones(find("Fox/A1", pack)[0], {})
+
+
+@pytest.mark.parametrize("numbers", [[], [1, 0, 7]])
+def test_tracks_beyond_the_skeleton_are_ignored(monkeypatch, numbers):
+    """Three tracks without names for a skeleton of two bones."""
+    tracks = [Some(translations=[(i, 0, 0)], rotations=[(0, 0, 0, 1)], scales=[(1, 1, 1)]) for i in range(3)]
+    monkeypatch.setattr(pose, "animation", lambda path: Some(bone_names=[], track_to_bone_indices=numbers, num_tracks=3, num_frames=1, duration=0, tracks=tracks))
+    monkeypatch.setattr(pose.hkx, "_parse_skeleton_hkx", lambda data: Some(bones=["Hip", "Chest"] if data else []))
+    found = pose.bones(Pose("x.hkx"), Files({pose.ORDER: b"skeleton"}))
+    assert {name: at[0, 3] for name, at in found.items()} == ({"chest": 0, "hip": 1} if numbers else {"hip": 0, "chest": 1})
+    with pytest.raises(PoseError, match="no skeleton"):
+        pose.bones(Pose("x.hkx"), Files())
 
 
 def test_body_and_clothes_bend_with_the_bones(monkeypatch):

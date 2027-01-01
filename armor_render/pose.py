@@ -104,7 +104,10 @@ def bones(pose: Pose, files) -> dict[str, np.ndarray]:
         names = found.bone_names
         if not any(names):
             order = hkx._parse_skeleton_hkx(files.read(ORDER) or b"").bones
-            names = [order[i] for i in found.track_to_bone_indices or range(found.num_tracks)]
+            if not order:
+                raise PoseError(f"no skeleton to name the bones: {ORDER}")
+            # some packs bring more tracks than the skeleton has bones: those move nothing
+            names = [order[i] if i < len(order) else "" for i in found.track_to_bone_indices or range(found.num_tracks)]
     except PoseError:
         raise
     except Exception as error:

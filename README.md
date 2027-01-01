@@ -29,7 +29,7 @@ stdout, in the same order. Send several ahead: files are read for the next ones 
 
 ```
 > armor-render serve --instance D:\MO2
-< {"ready":true,"protocol":1,"version":"1.0.0","measuring":2,"card":"..."}
+< {"ready":true,"protocol":1,"version":"1.0.1","measuring":2,"card":"..."}
 > {"id":1,"armor":"Skyrim.esm|0x12E46","sex":"female","out":"D:\\pictures\\1.png","measure":true}
 < {"id":1,"ok":true,"sex":"female","look":"f3b0...","lost":[],"missing":[],"files":[...],"out":"D:\\pictures\\1.png","measurement":{...}}
 > {"id":2,"mesh":"armor/none.nif"}
