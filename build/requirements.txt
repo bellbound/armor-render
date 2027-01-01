@@ -1,0 +1,10 @@
+glcontext==3.3.0
+lz4==4.4.5
+moderngl==5.13.0
+numpy==2.5.2
+pillow==12.3.0
+PyOpenGL==4.0.0
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
+scipy==1.18.1
+setuptools==84.2.1
