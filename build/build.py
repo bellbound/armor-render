@@ -19,9 +19,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WORK, DIST = ROOT / "work/build", ROOT / "dist"
 NAME = "armor-render"
+DOWNLOAD = "Skyrim-Actor-Renderer"
 SOURCE = "https://files.pythonhosted.org/packages/63/41/f90302845945abd4ed647933ff5ee7c6ac93983187be67f897b6cb613331/pyinstaller-6.22.3.tar.gz"
 SOURCE_SHA256 = "05eb2f5615503e72939a7224d68b4aff572c6b0438ee4a17d0a4b481f399362d"
-EXCLUDED = ("tkinter", "setuptools", "pytest", "sqlite3", "ssl", "OpenGL_accelerate", "OpenGL.GLUT",
+EXCLUDED = ("tkinter", "setuptools", "pytest", "sqlite3", "ssl", "_hashlib", "OpenGL_accelerate", "OpenGL.GLUT",
             "OpenGL.GLE", "PIL.ImageTk", "PIL.ImageFont", "PIL.ImageCms", "PIL._avif", "PIL.AvifImagePlugin", "moderngl_window")
 UNUSED = re.compile(r"(freeglut|gle)[^/\\]*\.dll$", re.I)            # PyOpenGL's helpers, not needed here
 
@@ -63,11 +64,19 @@ def pack(version: str) -> Path:
     folder = WORK / "out" / NAME
     for path in [p for p in folder.rglob("*") if UNUSED.search(p.name)]:
         path.unlink()
+    unpack_library(folder / "_internal")
     for name in ("LICENSE", "README.md", "THIRD-PARTY.md"):
         shutil.copy(ROOT / name, folder / name)
     shutil.copy(ROOT / "armor_render/pynifly/LICENSE", folder / "LICENSE-PyNifly")
     licences(folder / "licenses")
     return folder
+
+
+def unpack_library(internal: Path) -> None:
+    """Python's own modules as files: Nexus Mods quarantines an archive in an archive. Python looks in this folder too."""
+    with zipfile.ZipFile(internal / "base_library.zip") as packed:
+        packed.extractall(internal)
+    (internal / "base_library.zip").unlink()
 
 
 def licences(to: Path) -> None:
@@ -136,7 +145,7 @@ def main() -> int:
         for path in sorted(folder.rglob("*")):
             if path.is_file():
                 packed.write(path, f"{NAME}/{path.relative_to(folder)}")
-    target = DIST / f"{NAME}-{version}.zip"
+    target = DIST / f"{DOWNLOAD}-{version}.zip"
     target.write_bytes(out.getvalue())
     print(f"{target}: {target.stat().st_size >> 20} MB, unpacked {size >> 20} MB")
     return 0

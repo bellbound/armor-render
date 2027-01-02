@@ -1,0 +1,53 @@
+[center][color=#ffd966][size=5][b]INTRODUCTION[/b][/size][/color][/center]
+[quote][b]See an armor without starting the game. Skyrim Actor Renderer draws any armor, outfit, hair or pose of your load order as a picture, and measures how much of the body it covers.[/b][/quote]
+
+[center][color=#ffd966][size=5][b]KEY FEATURES[/b][/size][/color][/center]
+
+[color=#ffe599][size=4][b]◈ Your Load Order, As The Game Sees It[/b][/size][/color]
+[size=4]Point it at your Mod Organizer 2 folder or at the game's Data folder. It finds the winning meshes and textures by itself, also inside archives.[/size]
+
+[color=#ffe599][size=4][b]◈ Whole Outfits On Your Body[/b][/size][/color]
+[size=4]Several pieces are worn together, by a man or a woman, on the body you have installed, drawn as a grey mannequin. From any side, in any size.[/size]
+
+[color=#ffe599][size=4][b]◈ Try A Mod Before You Install It[/b][/size][/color]
+[size=4]An unpacked download can be drawn as if it were installed.[/size]
+
+[color=#ffe599][size=4][b]◈ Poses And Physics[/b][/size][/color]
+[size=4]Any animation file can be the pose. Cloth and hair with SMP physics hang down as they would in the game.[/size]
+
+[color=#ffe599][size=4][b]◈ Measurements[/b][/size][/color]
+[size=4]What a piece covers, how tightly it fits, its main colors, and whether two pieces are the same mesh.[/size]
+
+[center][color=#ffd966][size=5][b]HOW TO USE IT[/b][/size][/color][/center]
+
+[size=4]This is a command line program, not a game mod: download it manually, unpack it anywhere outside the game and open a terminal in its folder. This draws the iron gauntlets:[/size]
+[code].\armor-render draw --instance D:\MO2 --armor "Skyrim.esm|0x12E46" --out iron.png[/code]
+[size=4]Without Mod Organizer, write --data and the game's Data folder instead of --instance. The README has more examples, and --help lists every option.[/size]
+
+[center][color=#ffd966][size=5][b]REQUIREMENTS[/b][/size][/color][/center]
+[center][b][size=4]Skyrim SE, AE or VR[/size][/b][/center]
+[center][size=4][i]nothing of the game is included[/i][/size][/center]
+[center][b][size=4]64-bit Windows and a graphics card with OpenGL 3.3[/size][/b][/center]
+
+[color=#ffe599][size=4][b]Safety & Compatibility[/b][/size][/color]
+[size=4]It only reads your game and your mods, and writes only the picture you ask for. The program is not signed, so Windows may warn you at the first start.[/size]
+
+[color=#ffe599][size=4][b]Limitations[/b][/size][/color]
+[size=4]◈ No window to click in, only commands.
+◈ The body is always the grey mannequin: no skin textures and no faces of particular people. Weapons are not drawn.
+◈ Children's clothes are refused.[/size]
+
+[center][color=#ffd966][size=5][b]FOR MOD AUTHORS[/b][/size][/color][/center]
+
+[spoiler][size=4]◈ "armor-render serve" stays open and answers requests as lines of JSON, so another program can have many pictures drawn quickly.
+◈ It can also be used as a Python package.
+◈ Both are described in the README.[/size][/spoiler]
+
+[center][color=#ffd966][size=5][b]ACKNOWLEDGEMENTS AND CREDITS[/b][/size][/color][/center]
+
+[size=4]◈ [url=https://github.com/BadDogSkyrim/PyNifly]PyNifly[/url] by BadDog, whose code reads the animation files (GPL-3.0)
+◈ The other libraries are listed in THIRD-PARTY.md in the download
+◈ AI was used in the making of this program's source code[/size]
+
+[center][color=#ffd966][size=5][b]SOURCE CODE[/b][/size][/color][/center]
+[center][size=4][url=https://github.com/bellbound/armor-render/tree/v1.0.2]Github[/url], GPL-3.0-or-later[/size][/center]

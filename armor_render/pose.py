@@ -50,6 +50,7 @@ def find(text: str, folder: Path | None = None) -> list[Pose]:
         name = text.replace("\\", "/").strip("/").removesuffix(".hkx")
         if folder is None or not name or given.is_absolute() or ".." in name.split("/"):
             raise PoseError(f"no pose file: {text}")
+        name = name.replace("[", "[[]")                 # a bracket in a name is no pattern
         files = [*folder.rglob(f"{name}.hkx"), *(p for d in folder.glob(name) if d.is_dir() for p in d.rglob("*.hkx"))]
     files = sorted({p for p in files if not p.stem.lower().startswith("fnis_")}, key=lambda p: (str(p.parent), natural(p)))
     if not files:

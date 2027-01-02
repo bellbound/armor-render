@@ -16,15 +16,15 @@ LEFT = pose._matrix((0, 0, 90), (0, np.sqrt(.5), 0, np.sqrt(.5)), (1, 1, 1))    
 @pytest.fixture
 def pack(tmp_path):
     (tmp_path / "Fox").mkdir()
-    for name in ("A1", "A2", "A10", "B1", "FNIS_Fox_Behavior"):
+    for name in ("A1", "A2", "A10", "B1", "C[1]", "FNIS_Fox_Behavior"):
         (tmp_path / "Fox" / f"{name}.hkx").write_bytes(b"x")
     return tmp_path
 
 
 def test_names_folders_and_moments(pack):
     names = lambda text: [p.name for p in find(text, pack)]
-    assert names("Fox") == names(str(pack / "Fox")) == ["A1", "A2", "A10", "B1"]
-    assert names("Fox/A*") == ["A1", "A2", "A10"] and names("A2@1.5") == ["A2@1.5"]
+    assert names("Fox") == names(str(pack / "Fox")) == ["A1", "A2", "A10", "B1", "C[1]"]
+    assert names("Fox/A*") == ["A1", "A2", "A10"] and names("A2@1.5") == ["A2@1.5"] and names("Fox/C[1]") == ["C[1]"]
     assert find("Fox/A2@1.5", pack)[0].at == 1.5
     for wrong in ("Fox/C1", "../Fox/A1"):
         with pytest.raises(PoseError):

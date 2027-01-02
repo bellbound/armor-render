@@ -10,7 +10,7 @@ Packed into the exe; all may be part of a GPL-3.0 program. Their licence texts l
 
 | | licence |
 |---|---|
-| [Python](https://www.python.org) | PSF-2.0 |
+| [Python](https://www.python.org) | PSF-2.0; with [bzip2, libffi, Expat, libmpdec, zlib and others](https://docs.python.org/3.12/license.html#licenses-and-acknowledgements-for-incorporated-software) under their own free licences |
 | [NumPy](https://numpy.org) | BSD-3-Clause, with parts under 0BSD, MIT, Zlib, CC0-1.0 |
 | [SciPy](https://scipy.org) | BSD-3-Clause |
 | OpenBLAS, in both | BSD-3-Clause; its Fortran runtime GPL-3.0 with the GCC runtime exception |

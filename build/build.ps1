@@ -1,4 +1,4 @@
-# Builds dist/armor-render-<version>.zip. Needs Python 3.12 or newer and Visual Studio's C++ tools (or -StockBootloader).
+# Builds dist/Skyrim-Actor-Renderer-<version>.zip. Needs Python 3.12 or newer and Visual Studio's C++ tools (or -StockBootloader).
 param([string]$Python = "python", [switch]$StockBootloader)
 $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot

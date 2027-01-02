@@ -1,4 +1,4 @@
-# armor-render
+# Skyrim Actor Renderer
 
 Draws Skyrim armors, clothes, hair and bodies without starting the game, and measures what they cover.
 
@@ -10,7 +10,8 @@ Skyrim SE, AE and VR on Windows, any graphics card with OpenGL 3.3. You need the
 
 ## Use
 
-Unpack the zip anywhere and open a terminal in that folder.
+A command line program, `armor-render`. Unpack the zip anywhere and open a terminal in that folder; PowerShell wants `.\armor-render`. It is not signed, so
+Windows may warn at the first start.
 
 ```
 armor-render draw --instance D:\MO2 --armor "Skyrim.esm|0x12E46" --out iron.png
@@ -29,7 +30,7 @@ stdout, in the same order. Send several ahead: files are read for the next ones 
 
 ```
 > armor-render serve --instance D:\MO2
-< {"ready":true,"protocol":1,"version":"1.0.1","measuring":2,"card":"..."}
+< {"ready":true,"protocol":1,"version":"1.0.2","measuring":2,"card":"..."}
 > {"id":1,"armor":"Skyrim.esm|0x12E46","sex":"female","out":"D:\\pictures\\1.png","measure":true}
 < {"id":1,"ok":true,"sex":"female","look":"f3b0...","lost":[],"missing":[],"files":[...],"out":"D:\\pictures\\1.png","measurement":{...}}
 > {"id":2,"mesh":"armor/none.nif"}
@@ -100,7 +101,7 @@ On a PC with two graphics cards Windows runs Python on the weak one. `armor_rend
 ## Build and test
 
 ```
-pwsh build/build.ps1                                 # dist/armor-render-<version>.zip
+pwsh build/build.ps1                                 # dist/Skyrim-Actor-Renderer-<version>.zip
 pip install -e .[dev]
 pytest                                               # needs no game: the tests make their own small meshes
 $env:ARMOR_RENDER_EXE = "...\armor-render.exe"; pytest tests/test_program.py      # the built program
